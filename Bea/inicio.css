@@ -1,0 +1,114 @@
+:root{
+--bg1: #ffdeff;
+--bg2: #ffe2f8;
+--accent: #ff08c9;
+--accent-2: #ff00c8;
+--text: #ff00aa;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+background: url('img/a.gif') center/cover no-repeat fixed;
+padding:24px;
+color:var(--text);
+}
+
+
+.card{
+width:100%;
+max-width:780px;
+background:linear-gradient(180deg, rgba(255, 231, 247, 0.9), rgba(255, 231, 247, 0.9));
+border-radius:20px;
+padding:32px;
+box-shadow: 0 10px 30px rgba(85, 0, 255, 0.12);
+text-align:center;
+color:#ff05b4;
+
+}
+
+
+h1{margin:0 0 12px;font-size:28px}
+p.lead{margin:0 0 20px;color:#ffffff}
+
+
+.enigma{
+background: linear-gradient(180deg,#fff5fb,#ffa2eb);
+border-radius:12px;
+padding:18px 20px;
+font-size:18px;
+margin-bottom:18px;
+box-shadow: 0 6px 18px rgba(120,90,140,0.06);
+
+}
+
+
+.controls{display:flex;gap:12px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+
+
+input[type="password"]{
+padding:12px 14px;
+font-size:16px;
+border-radius:10px;
+border:1px solid #ff00dd;
+width:320px;
+max-width:100%;
+outline:none;
+}
+
+
+button{
+padding:12px 18px;
+border-radius:10px;
+border:none;
+background:linear-gradient(90deg,var(--accent),var(--accent-2));
+color:white;
+font-weight:600;
+cursor:pointer;
+box-shadow: 0 6px 16px rgba(139,123,255,0.18);
+}
+
+
+.msg{height:26px;margin-top:14px;color:#ff00dd}
+
+
+.hint{
+background:transparent;
+border:1px dashed #f700ff;
+color:#ff05b4;
+padding:10px 14px;
+border-radius:10px;
+cursor:pointer;
+}
+
+
+.confetti{
+pointer-events:none;
+position:fixed;
+inset:0;
+}
+
+
+@keyframes fall {
+0%{transform:translateY(-10vh) rotate(0)}
+100%{transform:translateY(110vh) rotate(540deg)}
+}
+
+
+.confetti span{
+position:absolute;display:block;top:-10vh;width:10px;height:16px;border-radius:3px;opacity:0.95;
+animation: fall linear infinite;
+}
+
+
+footer{margin-top:22px;color:#ff05b4;font-size:14px; font-weight: bold;}
+
+
+@media (max-width:520px){
+.card{padding:20px}
+h1{font-size:22px}
+}

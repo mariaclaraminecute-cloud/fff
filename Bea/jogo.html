@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo Feliz Aniversário</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ff94df, #ffcff3);
+  }
+
+  #instructions {
+    position: absolute;
+    top: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 20px;
+    color: #fff;
+    text-shadow: 2px 2px 5px #000;
+    z-index: 10;
+  }
+
+  #gameArea {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #player {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: #ffcc00;
+    border-radius: 10px;
+    box-shadow: 0 0 15px 5px #ffcc00;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .collectible {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 3px #fff;
+  }
+
+  #scoreBoard {
+    position: absolute;
+    top: 50px;
+    left: 10px;
+    font-size: 24px;
+    color: #fff;
+    text-shadow: 2px 2px 5px #000;
+    z-index: 10;
+  }
+
+  #message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    text-align: center;
+    color: #ff9ff3;
+    text-shadow: 3px 3px 10px #000;
+    display: none;
+    z-index: 10;
+  }
+
+  #message button {
+    padding: 10px 20px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #fff;
+    color: white;
+  }
+
+  #restartBtn {
+    background-color: #ff0967;
+  }
+
+  #homeBtn {
+    background-color: #ff9ad8;
+  }
+
+  .particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="instructions">
+  Use W/A/S/D ou setas para mover o personagem! <br>
+  Colete todas as bolinhas coloridas para ganhar o jogo ♡
+</div>
+
+<div id="scoreBoard">Pontuação: 0</div>
+
+<div id="gameArea">
+  <div id="player"></div>
+</div>
+
+<div id="message">
+  Eu te amo 💗<br>
+  Feliz aniversário, AMOR DA MINHA VIDA MEU BEBE, APROVEITA MUITO SEU DIA TA BEIJOS CLA TE AMA!<br><br>
+  <button id="restartBtn">Jogar novamente</button>
+  <button id="homeBtn">Voltar</button>
+</div>
+
+<script>
+const gameArea = document.getElementById('gameArea');
+const player = document.getElementById('player');
+const scoreBoard = document.getElementById('scoreBoard');
+const message = document.getElementById('message');
+const restartBtn = document.getElementById('restartBtn');
+const homeBtn = document.getElementById('homeBtn');
+
+const gameWidth = gameArea.clientWidth;
+const gameHeight = gameArea.clientHeight;
+
+let keys = {};
+let playerPos = { x: gameWidth/2, y: gameHeight/2 };
+let score = 0;
+let gameOver = false;
+
+// Controle do teclado
+window.addEventListener('keydown', e => keys[e.key] = true);
+window.addEventListener('keyup', e => keys[e.key] = false);
+
+// Criar bolinhas coloridas
+const totalCollectibles = 20;
+let collectibles = [];
+
+function createCollectibles(){
+  collectibles = [];
+  for(let i=0;i<totalCollectibles;i++){
+    const ball = document.createElement('div');
+    ball.classList.add('collectible');
+    const color = `hsl(${Math.random()*360},100%,50%)`;
+    ball.style.background = color;
+    ball.style.left = Math.random()*(gameWidth-30)+'px';
+    ball.style.top = Math.random()*(gameHeight-30)+'px';
+    gameArea.appendChild(ball);
+    collectibles.push(ball);
+  }
+}
+
+createCollectibles();
+
+// Colisão
+function isColliding(a,b){
+  const aRect = a.getBoundingClientRect();
+  const bRect = b.getBoundingClientRect();
+  return aRect.left < bRect.right &&
+         aRect.right > bRect.left &&
+         aRect.top < bRect.bottom &&
+         aRect.bottom > bRect.top;
+}
+
+// Partículas
+function createParticle(x,y,color){
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  p.style.left = x+'px';
+  p.style.top = y+'px';
+  p.style.background = color;
+  gameArea.appendChild(p);
+  let vx = (Math.random()-0.5)*5;
+  let vy = (Math.random()-0.5)*5;
+  let life = 20;
+  (function animate(){
+    if(life-- >0){
+      p.style.left = parseFloat(p.style.left)+vx+'px';
+      p.style.top = parseFloat(p.style.top)+vy+'px';
+      requestAnimationFrame(animate);
+    } else p.remove();
+  })();
+}
+
+// Atualização do jogo
+function update(){
+  if(gameOver) return;
+
+  const speed = 6;
+  if(keys['ArrowUp'] || keys['w']) playerPos.y -= speed;
+  if(keys['ArrowDown'] || keys['s']) playerPos.y += speed;
+  if(keys['ArrowLeft'] || keys['a']) playerPos.x -= speed;
+  if(keys['ArrowRight'] || keys['d']) playerPos.x += speed;
+
+  playerPos.x = Math.max(0, Math.min(gameWidth-50, playerPos.x));
+  playerPos.y = Math.max(0, Math.min(gameHeight-50, playerPos.y));
+
+  player.style.left = playerPos.x + 'px';
+  player.style.top = playerPos.y + 'px';
+
+  collectibles.forEach((ball, idx) => {
+    if(ball && isColliding(player, ball)){
+      score += 10;
+      scoreBoard.textContent = `Pontuação: ${score}`;
+      createParticle(playerPos.x+25, playerPos.y+25, ball.style.background);
+      ball.remove();
+      collectibles[idx] = null;
+
+      if(collectibles.every(b=>b===null)){
+        gameOver = true;
+        showMessage();
+      }
+    }
+  });
+
+  requestAnimationFrame(update);
+}
+
+// Mostrar mensagem final
+function showMessage(){
+  message.style.display='block';
+  for(let i=0;i<150;i++){
+    createParticle(Math.random()*gameWidth, Math.random()*gameHeight,
+                   `hsl(${Math.random()*360},100%,50%)`);
+  }
+}
+
+// Botão jogar novamente
+restartBtn.addEventListener('click', () => {
+  message.style.display = 'none';
+  score = 0;
+  scoreBoard.textContent = `Pontuação: ${score}`;
+  gameOver = false;
+
+  // Remove partículas
+  document.querySelectorAll('.particle').forEach(p=>p.remove());
+  // Remove colecionáveis antigos
+  collectibles.forEach(b=>{ if(b) b.remove(); });
+  createCollectibles();
+
+  // Resetar posição do jogador
+  playerPos = { x: gameWidth/2, y: gameHeight/2 };
+  player.style.left = playerPos.x+'px';
+  player.style.top = playerPos.y+'px';
+
+  update();
+});
+
+// Botão voltar para página inicial
+homeBtn.addEventListener('click', () => {
+  window.location.href = "surpresa.html";
+});
+
+// Inicia o jogo
+update();
+</script>
+
+</body>
+</html>
+w

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Aniversário ♡</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;900&display=swap');
+
+    body{
+      margin:0;
+      background: url('fundo_festa.jpg') center/cover no-repeat fixed;
+      font-family:'Poppins',sans-serif;
+      padding:30px;
+      overflow-x: hidden;
+    }
+
+    .title {
+      font-size: 48px;
+      font-weight: 900;
+      color: #ff3097;
+      text-shadow: 0 0 10px #ff69c4, 0 0 20px #ff69c4;
+      text-align: center;
+      margin-bottom: 10px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    p.subtitle{
+      transform:scale(1.05);
+      color:#ff1281;
+      text-align: center;
+      text-shadow: 1px 1px 5px #fff;
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+    }
+    
+    .glow{
+      position:absolute;
+      width:300px;
+      height:300px;
+      background:radial-gradient(circle, rgba(255, 0, 119, 0.7) 0%, rgba(255,255,255,0) 70%);
+      filter:blur(80px);
+      animation: moveGlow 10s infinite ease-in-out;
+      z-index:0;
+    }
+
+    @keyframes moveGlow{
+      0% { top:-100px; left:-100px; }
+      50% { top:60%; left:70%; }
+      100% { top:-100px; left:-100px; }
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:22px;
+      padding:10px;
+      z-index:1;
+      position: relative;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.85);
+      border-radius:18px;
+      padding:14px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.12);
+      backdrop-filter:blur(6px);
+      transition:0.25s;
+    }
+
+    .card:hover{
+      transform:scale(1.05);
+      box-shadow:0 10px 26px rgba(0,0,0,0.18);
+    }
+
+    .card img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+      border-radius:14px;
+    }
+
+    .caption{
+      margin-top:10px;
+      font-size:16px;
+      color:#ff009d;
+      text-align:center;
+      font-weight:600;
+    }
+
+    a.voltar{
+      display:block;
+      margin:40px auto 0;
+      width:max-content;
+      padding:14px 25px;
+      background:#ffb7f4;
+      border-radius:14px;
+      text-decoration:none;
+      color:#59285c;
+      font-weight:700;
+      font-size:18px;
+      transition:.2s;
+      text-align:center;
+    }
+
+    a.voltar:hover{
+      background:#ff8de8;
+      transform:scale(1.08);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="glow"></div>
+  <div class="title">Feliz Aniversário ♡</div>
+  <p class="subtitle">ESPERO QUE TENHA GOSTADO, DEU MUITO TRABALHO KKK TE AMO</p>
+
+  <div class="grid">
+    <div class="card">
+      <img src="img/download (3).gif" alt="Balões de festa"/>
+      <div class="caption">Balões coloridos</div>
+    </div>
+    <div class="card">
+      <img src="img/zb77.jpg" alt="Bolo de aniversário"/>
+      <div class="caption">Bolo delicioso</div>
+    </div>
+    <div class="card">
+      <img src="img/download (4).gif" alt="Confete animado"/>
+      <div class="caption">Confete e alegria</div>
+    </div>
+    <div class="card">
+      <img src="img/download (1).jpg" alt="Presentes"/>
+      <div class="caption">Presentes surpresa</div>
+    </div>
+    <div class="card">
+      <img src="img/Party Over Excited GIF - Party Over Excited Celebrating Birthday - Gif's ontdekken en delen.gif" alt="Festa"/>
+      <div class="caption">Festa animada</div>
+    </div>
+  </div>
+
+  <a href="surpresa.html" class="voltar">← Voltar </a> 
+
+</body>
+</html>
